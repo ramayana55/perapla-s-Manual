@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インタラクティブ・マニュアル:Perapla-s</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f8f7f5;
+            color: #3d3d3d;
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+        }
+        .highlight {
+            animation: highlight-animation 1.5s ease-out;
+        }
+        @keyframes highlight-animation {
+            0% { box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.6); }
+            100% { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c4c4c4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+        .nav-item.active {
+            background-color: #e2e8f0;
+            color: #2c5282;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800">Perapla-s</h1>
+            <p class="text-xl text-gray-600 mt-2">perapla-freeには無い機能説明が含まれています</p>
+        </header>
+
+        <div class="p-6 bg-white rounded-xl shadow-md mb-8 border border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-700 mb-2 flex items-center"><i data-lucide="info" class="w-5 h-5 mr-2"></i>このガイドの使い方</h2>
+            <p class="text-gray-600">このガイドは、「Perapla-s」の最新機能を素早く見つけるための対話的なマニュアルです。左のナビゲーションメニューをクリックするか、下の検索ボックスにキーワード（例：「拡大」「レイヤー」「コピー」など）を入力して機能を探してください。</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <aside class="w-full md:w-1/4 top-8 self-start md:sticky">
+                <div class="p-4 bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="mb-4">
+                        <input type="search" id="search-box" placeholder="キーワードで検索..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                    <nav id="navigation"></nav>
+                </div>
+            </aside>
+
+            <main id="main-content" class="w-full md:w-3/4">
+                
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const manualData = [
+            {
+                category: '基本的な使い方',
+                items: [
+                    { id: 'basic-click', title: 'ブロックを置く/積む (左クリック)', icon: 'mouse-pointer-click', content: '<ul class="list-disc ml-5 space-y-1 mt-2"><li><b>何もないマス:</b> 選択中の色のブロックが1段置かれます。</li><li><b>同じ色のブロックがあるマス:</b> ブロックが1段ずつ積み上がります（最大5段）。</li><li><b>最大（5段）のブロック:</b> もう一度クリックすると、1段に戻ります。</li><li><b>違う色のブロックがあるマス:</b> その色で1段のブロックに置き換わります。</li></ul>' },
+                    { id: 'basic-right-click', title: 'ブロックを減らす (右クリック)', icon: 'eraser', content: '<p>ブロックがあるマスを右クリックすると、ブロックの段数が1段ずつ減っていきます。</p>' },
+                    { id: 'basic-view', title: '視点の変更', icon: 'move-3d', content: '<ul class="list-disc ml-5 space-y-1 mt-2"><li><b>回転:</b> キャンバス上をドラッグすると、視点を360度回転できます。</li><li><b>拡大・縮小:</b> マウスホイールをスクロールします。</li></ul>' }
+                ]
+            },
+            {
+                category: '画面の構成',
+                items: [
+                     { id: 'layout', title: 'キャンバスとコントロールパネル', icon: 'layout-panel-left', content: '<p>画面は、作品を制作する左側の「キャンバス」と、各種設定を行う右側の「コントロールパネル」で構成されています。「コントロールパネル」は「描画」「レイヤー」「設定」「ファイル」のタブで機能を切り替えます。</p>' },
+                     { id: 'layout-popout', title: 'パネルの分離 (ポップアウト)', icon: 'external-link', content: '<p>各タブの右上にある<i data-lucide="external-link" class="w-4 h-4 inline mx-1"></i>アイコンをクリックすると、そのタブを独立したウィンドウ（フローティングパネル）として切り離せます。</p><ul class="list-disc ml-5 space-y-1 mt-2"><li>ドラッグして好きな位置に配置できます。</li><li>複数のタブを同時に開いて作業することが可能です。</li><li><i data-lucide="minimize-2" class="w-4 h-4 inline mx-1"></i>ボタンを押すと元のドック（パネル内）に戻ります。</li></ul>' }
+                ]
+            },
+            {
+                category: '「描画」タブ - ツール＆カラー',
+                items: [
+                    { id: 'tool-pen', title: 'ペン / バケツ / スポイト', icon: 'pen-tool', content: '<ul class="list-disc ml-5 space-y-1 mt-2"><li><b>ペン:</b> ブロックを1マスずつ置いたり、積んだりする基本ツールです。</li><li><b>バケツ:</b> クリックしたマスと同じ色・同じ高さの繋がっているブロックを、一気に塗りつぶします。</li><li><b>スポイト:</b> キャンバス上のブロックをクリックして、その色を抽出・選択します。</li></ul>' },
+                    { id: 'palette-custom', title: 'カラーパレット & 使用色', icon: 'palette', content: '<ul class="list-disc ml-5 space-y-1 mt-2"><li><b>カスタムカラー:</b> カラーピッカーで色を作り「パレットに追加/更新」できます。</li><li><b>パレットの整理:</b> 色をドラッグ＆ドロップして順番を変更できます。ダブルクリックで名前変更も可能です。</li><li><b>使用色数の確認:</b> 現在キャンバスで使われている色の数が表示されます。横に表示されるスウォッチをクリックすると、その色を素早く選択・取得できます。</li></ul>' },
+                    { id: 'canvas-actions', title: 'キャンバス操作', icon: 'undo-2', content: '<p><b>元に戻す (Ctrl+Z):</b> 操作を一つ前に戻します。<br><b>やり直す (Ctrl+Y):</b> 元に戻した操作をやり直します。<br><span class="text-red-600 font-bold">キャンバス全体をクリア:</span> すべてのレイヤーを削除して初期状態にリセットします。</p>' }
+                ]
+            },
+            {
+                category: '「描画」タブ - 選択・編集',
+                items: [
+                    { id: 'tool-select', title: '選択ツール', icon: 'mouse-pointer-square', content: '<p>ブロックを範囲指定して編集するためのツールです。</p><ul class="list-disc ml-5 space-y-1 mt-2"><li><b>矩形選択:</b> ドラッグして四角く範囲を選択します。</li><li><b>同色選択:</b> クリックしたブロックと同じ色・高さの繋がっているブロックを自動選択します。</li><li><b>全選択:</b> キャンバス上の全てのブロックを選択します。</li></ul><p class="mt-2 text-sm text-blue-600">※ <b>Shift+左クリック</b>で選択範囲を追加、<b>Shift+右クリック</b>で選択範囲を解除できます。</p>' },
+                    { id: 'edit-copy-paste', title: 'コピー & ペースト', icon: 'copy', content: '<p>選択したブロックをコピー・移動できます。</p><ul class="list-disc ml-5 space-y-1 mt-2"><li><b>コピー (Ctrl+C):</b> 選択範囲を複製します。</li><li><b>切り取り (Ctrl+X):</b> 選択範囲を切り取ります。</li><li><b>貼り付け:</b> コピー後、マウスカーソルにプレビューが追従します。<b>左クリック (またはCtrl+V)</b> で配置し、<b>右クリック</b> で配置モードをキャンセルします。</li></ul>' },
+                    { id: 'edit-transform', title: '反転・回転', icon: 'flip-horizontal', content: '<p>選択した範囲のブロックを様々な方向に変形させます。何も選択せずにボタンを押すと、キャンバス全体（アクティブなレイヤー）が変形の対象になります。</p><ul class="list-disc ml-5 space-y-1 mt-2"><li><b>左右反転 / 上下反転</b></li><li><b>左回転(90°) / 右回転(90°)</b></li></ul>' },
+                    { id: 'edit-scale', title: '拡大・縮小', icon: 'move-diagonal', content: '<p>選択したブロックの形状を維持したまま、配置を拡大・縮小できます。</p><div class="bg-blue-50 p-3 rounded border border-blue-200 mt-2"><p class="text-blue-800 font-bold mb-1">操作方法:</p><p class="text-sm text-blue-700">ブロックを選択した状態で<br><b>【 Shift + Ctrl を押しながら 左ドラッグ 】</b></p></div>' }
+                ]
+            },
+            {
+                category: '「レイヤー」タブ',
+                items: [
+                     { id: 'layer-basic', title: 'レイヤーの基本操作', icon: 'layers', content: '<p>複数の層（レイヤー）を重ねて作品を作ることができます。リストの<b>上にあるレイヤーが優先して（手前に）表示</b>されます。</p><ul class="list-disc ml-5 space-y-1 mt-2"><li><b>追加・削除:</b> 「追加」ボタンで新しい層を作り、ゴミ箱アイコンで削除します。</li><li><b>表示切替:</b> 目のアイコンで表示/非表示を切り替えます。</li><li><b>名前変更:</b> レイヤーの名前部分を<b>ダブルクリック</b>すると変更できます。</li></ul>' },
+                     { id: 'layer-move-merge', title: '並び替え・結合', icon: 'arrow-down', content: '<ul class="list-disc ml-5 space-y-1 mt-2"><li><b>並び替え:</b> レイヤーの項目を上下に<b>ドラッグ＆ドロップ</b>すると、重なり順を変更できます。</li><li><b>下のレイヤーと結合:</b> 各レイヤーの右側にある下向き矢印アイコン(<i data-lucide="arrow-down" class="w-4 h-4 inline"></i>)をクリックすると、すぐ下のレイヤーに合体させ、1つのレイヤーにまとめます。</li></ul>' }
+        ]
+            },
+            {
+                category: '「設定」タブ',
+                items: [
+                     { id: 'settings-grid', title: 'グリッド設定', icon: 'grid-2x2', content: '<p>キャンバスのマス目の数（幅・高さ）を変更できます。</p><p class="mt-2"><b>拡大・縮小の基準位置:</b><br>サイズを変更する際、どの方向を基準にキャンバスを広げる（または狭める）かを9方向のボタン(↖〜↘)から選べます。「設定を更新」ボタンで反映されます。</p>' },
+                     { id: 'settings-display', title: '表示設定', icon: 'settings-2', content: '<ul class="list-disc ml-5 space-y-1 mt-2"><li><b>2Dモード:</b> 視点を真上からの平面表示（2Dドット絵風）に切り替えます。</li><li><b>グリッド線 / ガイド線:</b> マス目や、4マスごとの目盛り線・数字の表示を切り替えます。</li><li><b>段数を表示:</b> ブロックの高さ（段数）を数字で表示します。</li><li><b>回転をロック:</b> 3D視点の回転を一時的に無効にします。</li><li><b>真上から見る:</b> 視点を真上からのビューに素早くリセットします。</li></ul>' }
+                ]
+            },
+            {
+                category: '「ファイル」タブ',
+                items: [
+                     { id: 'file-saveload', title: '保存 & 読込 (.json)', icon: 'save', content: '<p>現在の作品の状態（レイヤー構成、ブロック配置、パレットのカスタムカラー情報など）を<code>.json</code>ファイルとしてPCに保存したり、保存したファイルを読み込んで作業を再開したりできます。</p>' },
+                     { id: 'file-export', title: 'エクスポート', icon: 'download', content: '<p>作成した作品を様々な形式で書き出せます。</p><ul class="list-disc ml-5 space-y-1 mt-2"><li><b>PNG:</b> 現在の視点から見た画像として保存。</li><li><b>STL:</b> 3Dプリンタ向けの形式（色なし）。</li><li><b>PLY / OBJ:</b> 色情報を含む一般的な3Dモデル形式。</li><li><b>3MF:</b> 色情報を含み、近年の3Dプリントで推奨される最新フォーマット。</li></ul>' },
+                     { id: 'file-canvas-size', title: 'キャンバスサイズ変更', icon: 'maximize', content: '<p>ブラウザ上で表示されるキャンバス領域の「幅」と「高さ」をピクセル単位で変更できます。（※マス目の数ではなく、画面上の見た目のサイズです）</p>' }
+                ]
+            }
+        ];
+
+        const mainContent = document.getElementById('main-content');
+        const navigation = document.getElementById('navigation');
+        const searchBox = document.getElementById('search-box');
+
+        const renderContent = (filterText = '') => {
+            mainContent.innerHTML = '';
+            const lowerFilterText = filterText.toLowerCase();
+
+            manualData.forEach(categoryData => {
+                const filteredItems = categoryData.items.filter(item => 
+                    item.title.toLowerCase().includes(lowerFilterText) || 
+                    item.content.toLowerCase().includes(lowerFilterText) ||
+                    categoryData.category.toLowerCase().includes(lowerFilterText)
+                );
+
+                if (filteredItems.length > 0) {
+                    const categorySection = document.createElement('section');
+                    categorySection.id = `category-${categoryData.category.replace(/\s+/g, '-')}`;
+                    categorySection.className = 'mb-10';
+
+                    const categoryTitle = document.createElement('h2');
+                    categoryTitle.className = 'text-2xl font-bold text-gray-700 mb-6 border-b-2 border-blue-200 pb-2';
+                    categoryTitle.textContent = categoryData.category;
+                    categorySection.appendChild(categoryTitle);
+
+                    const itemsGrid = document.createElement('div');
+                    itemsGrid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6';
+
+                    filteredItems.forEach(item => {
+                        const card = document.createElement('div');
+                        card.id = `card-${item.id}`;
+                        card.className = 'bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300';
+                        card.innerHTML = `
+                            <div class="flex items-center text-blue-600 mb-4">
+                                <i data-lucide="${item.icon}" class="w-6 h-6 mr-3 flex-shrink-0"></i>
+                                <h3 class="text-xl font-semibold text-gray-800">${item.title}</h3>
+                            </div>
+                            <div class="text-gray-600 leading-relaxed">${item.content}</div>
+                        `;
+                        itemsGrid.appendChild(card);
+                    });
+
+                    categorySection.appendChild(itemsGrid);
+                    mainContent.appendChild(categorySection);
+                }
+            });
+            
+            lucide.createIcons();
+            renderNavigation(filterText);
+        };
+        
+        const renderNavigation = (filterText = '') => {
+            navigation.innerHTML = '';
+            const lowerFilterText = filterText.toLowerCase();
+
+            manualData.forEach(categoryData => {
+                const hasVisibleItems = categoryData.items.some(item => 
+                    item.title.toLowerCase().includes(lowerFilterText) || 
+                    item.content.toLowerCase().includes(lowerFilterText) ||
+                    categoryData.category.toLowerCase().includes(lowerFilterText)
+                );
+
+                if(hasVisibleItems) {
+                    const categoryWrapper = document.createElement('div');
+                    categoryWrapper.className = 'mb-4';
+                    
+                    const categoryTitle = document.createElement('h3');
+                    categoryTitle.className = 'px-3 py-2 text-sm font-bold text-gray-500 uppercase tracking-wider';
+                    categoryTitle.textContent = categoryData.category;
+                    categoryWrapper.appendChild(categoryTitle);
+                    
+                    const list = document.createElement('ul');
+                    categoryData.items.forEach(item => {
+                         if (item.title.toLowerCase().includes(lowerFilterText) || 
+                             item.content.toLowerCase().includes(lowerFilterText) ||
+                             categoryData.category.toLowerCase().includes(lowerFilterText))
+                         {
+                            const listItem = document.createElement('li');
+                            const link = document.createElement('a');
+                            link.href = `#card-${item.id}`;
+                            link.textContent = item.title;
+                            link.dataset.targetId = item.id;
+                            link.className = 'nav-item block px-3 py-2 text-gray-700 rounded-md hover:bg-gray-100 transition-colors text-sm';
+                            link.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+                                e.target.classList.add('active');
+                                const targetCard = document.getElementById(`card-${item.id}`);
+                                if (targetCard) {
+                                    const yOffset = -80; 
+                                    const y = targetCard.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                                    window.scrollTo({top: y, behavior: 'smooth'});
+
+                                    targetCard.classList.add('highlight');
+                                    setTimeout(() => targetCard.classList.remove('highlight'), 1500);
+                                }
+                            });
+                            listItem.appendChild(link);
+                            list.appendChild(listItem);
+                        }
+                    });
+                    categoryWrapper.appendChild(list);
+                    navigation.appendChild(categoryWrapper);
+                }
+            });
+        };
+
+        searchBox.addEventListener('input', (e) => {
+            renderContent(e.target.value);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderContent();
+        });
+    </script>
+</body>
+</html>
